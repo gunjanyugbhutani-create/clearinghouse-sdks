@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clearinghouse"
+version = "3.0.0"
+description = "Zero-dependency Python stdlib SDK for the Agentic Clearinghouse v3 sidecar (Closed Engine, Open Door)"
+readme = "../README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["mcp", "ai-agents", "clearinghouse", "sidecar", "outbox"]
+
+[tool.setuptools.packages.find]
+include = ["clearinghouse*"]
