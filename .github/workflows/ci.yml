@@ -1,0 +1,54 @@
+name: SDK CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  typescript-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install development tools
+        run: npm install --no-save --package-lock=false typescript@5.9.3 @types/node@22 eslint@10
+      - name: Check declarations and consumer types
+        run: npx tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext src/index.d.ts test/typecheck.ts
+      - name: Lint JavaScript
+        run: npx eslint src test --max-warnings=0
+      - name: Run unit tests
+        run: node --test test/sdk.test.js
+      - name: Check npm package contents
+        run: npm pack --dry-run
+
+  python-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install development tools
+        run: python -m pip install mypy==2.5.0 ruff==0.17.8
+      - name: Check Python types
+        run: python -m mypy clearinghouse
+      - name: Lint Python
+        run: python -m ruff check --select E9,F63,F7,F82 clearinghouse tests
+      - name: Check package installation
+        run: python -m pip install --no-deps .
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
