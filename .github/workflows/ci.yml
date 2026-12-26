@@ -24,7 +24,7 @@ jobs:
       - name: Install development tools
         run: npm install --no-save --package-lock=false typescript@5.9.3 @types/node@22 eslint@10
       - name: Check declarations and consumer types
-        run: npx tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext src/index.d.ts test/typecheck.ts
+        run: npx tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext src/index.d.ts typecheck.ts
       - name: Lint JavaScript
         run: npx eslint src test --max-warnings=0
       - name: Run unit tests

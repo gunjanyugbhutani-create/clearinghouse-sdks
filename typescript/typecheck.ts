@@ -1,4 +1,4 @@
-import { ClearinghouseClient, isQueuedAck, type CallToolParams } from "../src/index.js";
+import { ClearinghouseClient, isQueuedAck, type CallToolParams } from "./src/index.js";
 
 const client = new ClearinghouseClient({ gatewayUrl: "http://127.0.0.1:8787" });
 const params: CallToolParams = { name: "send_email", arguments: { to: "ops@example.com" } };
